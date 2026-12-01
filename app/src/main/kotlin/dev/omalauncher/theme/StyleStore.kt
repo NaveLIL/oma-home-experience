@@ -2,6 +2,7 @@ package dev.omalauncher.theme
 
 import android.content.Context
 import androidx.annotation.MainThread
+import dev.omalauncher.BuildConfig
 import dev.omalauncher.linux.TerminalText
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.ui.Corners
@@ -105,6 +106,9 @@ class StyleStore(
             val themes = ThemeStore.prefs(context)
             val launcher = LauncherData.prefs(context)
             var s = Style()
+            if (BuildConfig.OMA_PREVIEW) {
+                s = s.with(Style.OMA_HOME, true).with(Style.EMPTY_PAGE_LEFT, false)
+            }
             themes.getString("theme", null)?.let { s = s.with(Style.THEME, it) }
             themes.getString("background", null)?.let { s = s.with(Style.BACKGROUND, it) }
             s = s.with(Style.MONOCHROME_ICONS, themes.getBoolean("mono_icons", false))

@@ -55,13 +55,30 @@ jobs:
           fi
           scripts/fetch-proot.sh
 
-      - name: Build debug APK
+      - name: Build debug APK for pull requests
+        if: github.event_name == 'pull_request'
         run: ./gradlew :app:assembleFossDebug
 
-      - name: Upload debug APK
+      - name: Build OMA Preview APK
+        if: github.event_name != 'pull_request'
+        env:
+          OMA_PREVIEW_KEYSTORE_B64: ${{ secrets.OMA_PREVIEW_KEYSTORE_B64 }}
+          OMA_PREVIEW_STORE_PASSWORD: ${{ secrets.OMA_PREVIEW_STORE_PASSWORD }}
+        run: |
+          test -n "$OMA_PREVIEW_KEYSTORE_B64"
+          test -n "$OMA_PREVIEW_STORE_PASSWORD"
+          umask 077
+          export OMA_PREVIEW_KEYSTORE="$RUNNER_TEMP/oma-preview.p12"
+          trap 'rm -f "$OMA_PREVIEW_KEYSTORE"' EXIT
+          printf %s "$OMA_PREVIEW_KEYSTORE_B64" | base64 -d > "$OMA_PREVIEW_KEYSTORE"
+          unset OMA_PREVIEW_KEYSTORE_B64
+          ./gradlew --no-configuration-cache -PomaPreview=true :app:assembleFossDebug
+
+      - name: Upload OMA Preview APK
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: OMA-Home-FossDebug
+          name: OMA-Preview
           path: app/build/outputs/apk/foss/debug/*.apk
           if-no-files-found: error
 

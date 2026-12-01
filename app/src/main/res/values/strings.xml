@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Omalauncher</string>
+    <string name="oma_preview_app_name" translatable="false">OMA Preview</string>
     <string name="wallpaper_label">Omarchy</string>
     <string name="wallpaper_description">The current Omarchy theme background. System colors follow the theme.</string>
     <!-- Names of the app's windows in Recents. -->

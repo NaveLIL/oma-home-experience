@@ -7,6 +7,10 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val omaPreview = providers.gradleProperty("omaPreview").map(String::toBooleanStrict).getOrElse(false)
+val omaPreviewKeystore = providers.environmentVariable("OMA_PREVIEW_KEYSTORE")
+val omaPreviewStorePassword = providers.environmentVariable("OMA_PREVIEW_STORE_PASSWORD")
+
 val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
 
@@ -34,7 +38,9 @@ android {
     ndkVersion = prootNdk
 
     defaultConfig {
-        applicationId = "dev.omalauncher"
+        applicationId = if (omaPreview) "dev.omalauncher.preview" else "dev.omalauncher"
+        manifestPlaceholders["launcherLabel"] = if (omaPreview) "@string/oma_preview_app_name" else "@string/app_name"
+        buildConfigField("boolean", "OMA_PREVIEW", omaPreview.toString())
         minSdk = 29
         targetSdk = 37
         versionCode = 50
@@ -75,6 +81,14 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true }
 
     signingConfigs {
+        if (omaPreview && omaPreviewKeystore.isPresent) {
+            getByName("debug") {
+                storeFile = file(omaPreviewKeystore.get())
+                storePassword = omaPreviewStorePassword.get()
+                keyAlias = "oma-preview"
+                keyPassword = omaPreviewStorePassword.get()
+            }
+        }
         create("release") {
             uploadKey?.let {
                 storeFile = rootProject.file(it.getProperty("storeFile"))
@@ -87,7 +101,10 @@ android {
 
     buildTypes {
         // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
-        debug { isPseudoLocalesEnabled = true }
+        debug {
+            isPseudoLocalesEnabled = true
+            if (omaPreview) versionNameSuffix = "-oma-preview"
+        }
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro")
