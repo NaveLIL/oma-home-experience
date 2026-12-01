@@ -1,0 +1,137 @@
+widget "OMA Glance" {
+  meta { owl: 19; version: "1.0"; description: "A resizable clock, agenda and battery widget with phone controls and media in its detail view." }
+  order: 900
+  size: 4x2
+  minSize: 1x1
+  padding: 0
+
+  strings {
+    en {
+      noEvents: "No upcoming events"; calendarAccess: "Connect calendar"; batteryState: "Battery"; unavailable: "Unavailable"
+      mediaTitle: "Media"; mediaAccess: "Connect media"; noMusic: "Nothing is playing"; previous: "Previous"
+      play: "Play"; pause: "Pause"; next: "Next"; torch: "Flashlight"; sound: "Do not disturb"; notes: "Note"
+    }
+    ru {
+      noEvents: "Нет предстоящих событий"; calendarAccess: "Подключить календарь"; batteryState: "Аккумулятор"; unavailable: "Недоступно"
+      mediaTitle: "Медиа"; mediaAccess: "Подключить управление музыкой"; noMusic: "Сейчас ничего не играет"; previous: "Назад"
+      play: "Воспроизвести"; pause: "Пауза"; next: "Далее"; torch: "Фонарик"; sound: "Не беспокоить"; notes: "Заметка"
+    }
+  }
+
+  source now = clock every 1m
+  source agenda = android.calendar
+  source battery = android.battery
+  source music = android.media
+  source modes = android.modes
+  state note = "" persist
+
+  let compact = (tileWidth ?? 60) < 108
+  let short = (tileHeight ?? 60) < 64
+  let tall = (tileHeight ?? 60) >= 188
+  let large = (tileWidth ?? 60) >= 180 && (tileHeight ?? 60) >= 108
+  let inset = compact || short ? 4 : 12
+  let smallText = 13
+  let radius = 16
+  let secondaryInk = mix(foreground, background, 0.25)
+  let nextEvent = (agenda.events ?? [])[0]
+  let charge = battery.level == null ? str.unavailable : "${battery.level}%"
+  let eventLabel = !agenda.granted ? str.calendarAccess : (nextEvent == null ? str.noEvents : (nextEvent.title != "" ? nextEvent.title : fmtTime(nextEvent.start, "EEE HH:mm")))
+  onTap: screen()
+
+  Column {
+    fill: true
+    padding: inset
+    gap: 4
+    if compact {
+      Spacer { weight: 1 }
+      Text { text: fmtTime(now, "HH:mm"); font: sans; fontSize: 14; color: foreground; align: center; fill: width; maxLines: 1 }
+      Spacer { weight: 1 }
+    } else {
+      Row {
+        fill: width
+        gap: 8
+        align: center
+        Text { text: fmtTime(now, "HH:mm"); font: sans; fontSize: large ? 36 : (short ? 18 : 24); fontWeight: 400; color: foreground; maxLines: 1; weight: 1 }
+        if (tileWidth ?? 0) >= 152 && battery.level != null {
+          Text { text: charge; font: sans; fontSize: smallText; color: accent; maxLines: 1 }
+        }
+      }
+      Text { text: fmtTime(now, short ? "EEE, d MMM" : "EEEE, d MMM"); font: sans; fontSize: short ? 11 : smallText; color: secondaryInk; maxLines: 1 }
+      if large {
+        if !tall { Spacer { weight: 1 } }
+        Text { text: eventLabel; font: sans; fontSize: smallText; color: foreground; maxLines: 1 }
+        if tall {
+          if nextEvent != null { Text { text: fmtTime(nextEvent.start, nextEvent.allDay ? "EEE, d MMM" : "EEE HH:mm"); font: sans; fontSize: smallText; color: secondaryInk; maxLines: 1 } }
+          if battery.level != null {
+            Spacer { height: 8 }
+            Progress { value: battery.level; height: 4; color: accent; track: surface; fill: width }
+          }
+          Spacer { height: 8 }
+          Text { text: music.title ?? (music.available == false ? str.mediaAccess : str.noMusic); font: sans; fontSize: smallText; color: secondaryInk; maxLines: 1 }
+          if trim(note) != "" { Text { text: note; font: sans; fontSize: smallText; color: foreground; maxLines: 2 } }
+        }
+      }
+    }
+  }
+
+  component Action(title, active = false) {
+    Box {
+      fill: width
+      height: 48
+      radius: radius
+      background: active ? alpha(accent, 0.25) : surface
+      align: center
+      Text { text: title; font: sans; color: foreground; fontSize: smallText; align: center; fill: width; maxLines: 2; padding: [8, 0] }
+    }
+  }
+
+  screen {
+    Column {
+      fill: true
+      gap: 12
+      padding: 16
+      Column {
+        fill: width
+        weight: 1
+        scroll: true
+        gap: 8
+        Text { text: fmtTime(now, "EEEE, d MMMM"); font: sans; fontSize: 22; maxLines: 2 }
+        Box {
+          fill: width
+          onTap: {
+            if !agenda.granted { calendar("request") }
+            else if nextEvent != null { calendar("open", nextEvent) }
+            else { calendar("open") }
+          }
+          Action { title: eventLabel }
+        }
+        Box { fill: width; onTap: settings("battery"); Action { title: "${str.batteryState} · ${charge}" } }
+        Text { text: str.mediaTitle; font: sans; fontSize: 18 }
+        if !music.available {
+          Box { fill: width; onTap: media("open"); Action { title: str.mediaAccess } }
+        } else if music.title == null {
+          Text { text: str.noMusic; font: sans; fontSize: smallText; color: secondaryInk }
+        } else {
+          Text { text: music.title; font: sans; fontSize: 16; maxLines: 2 }
+          if music.artist != null { Text { text: music.artist; font: sans; fontSize: smallText; color: secondaryInk; maxLines: 1 } }
+          Row {
+            fill: width
+            gap: 4
+            Box { weight: 1; onTap: media("previous"); Action { title: str.previous } }
+            Box { weight: 1; onTap: media("toggle"); Action { title: music.playing ? str.pause : str.play; active: music.playing == true } }
+            Box { weight: 1; onTap: media("next"); Action { title: str.next } }
+          }
+        }
+        Input { fill: width; text: note; placeholder: str.notes; onChange: note = value }
+      }
+      Row {
+        fill: width
+        gap: 8
+        if modes.torch != null {
+          Box { weight: 1; onTap: torch("toggle"); Action { title: str.torch; active: modes.torch == true } }
+        }
+        Box { weight: 1; onTap: dnd("toggle"); Action { title: str.sound; active: modes.dnd == true } }
+      }
+    }
+  }
+}

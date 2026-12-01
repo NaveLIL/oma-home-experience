@@ -47,6 +47,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Rect
@@ -115,8 +118,11 @@ private fun DesktopScreen(
     state: LauncherState,
 ) {
     val context = LocalContext.current
+    var dockEditing by remember { mutableStateOf(false) }
+    var dockFolderKey by remember { mutableStateOf<String?>(null) }
     BackHandler {
         when {
+            dockEditing -> dockEditing = false
             state.shared != null -> state.shared = null
             state.sharing != null -> state.sharing = null
             runtime.widgets.openScreen != null -> runtime.widgets.openScreen = null
@@ -138,6 +144,17 @@ private fun DesktopScreen(
                 )
             }
         }
+    }
+    if (LauncherStyle.style[Style.OMA_HOME] && !state.faceShowing && (runtime.themes.liveWallpaperActive || runtime.themes.wallpaper != null)) {
+        Box(Modifier.fillMaxSize().drawWithCache {
+            val contrast = Brush.verticalGradient(
+                0f to Color.Transparent,
+                OmaHomeTokens.wallpaperScrimStart to Color.Transparent,
+                1f to Color.Black.copy(alpha = OmaHomeTokens.wallpaperScrimAlpha),
+                endY = size.height,
+            )
+            onDrawBehind { drawRect(contrast) }
+        })
     }
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
@@ -267,7 +284,17 @@ private fun DesktopScreen(
                 Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {
                     CompositionLocalProvider(LocalBackdrop provides backdrop) {
                         // Compose's focus search doesn't go between the strip and home's tiles.
-                        if (LauncherStyle.recentApps && !drawerOpen) {
+                        if (LauncherStyle.style[Style.OMA_HOME] && side == null && !panelShown && !state.faceShowing) {
+                            OmaDock(
+                                runtime,
+                                state,
+                                onLaunch = ::launch,
+                                onFolder = { dockFolderKey = it },
+                                onEdit = { dockEditing = true },
+                                modifier = Modifier.leavesWith(state).homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked)
+                                    .focusRequester(state.stripEntry).focusGroup(),
+                            )
+                        } else if (LauncherStyle.recentApps && !drawerOpen && (!LauncherStyle.style[Style.OMA_HOME] || side != null)) {
                             RecentStrip(
                                 runtime,
                                 Modifier
@@ -286,6 +313,25 @@ private fun DesktopScreen(
         }
     }
 
+    dockFolderKey?.let { key ->
+        val folder = dockFolders(runtime).firstOrNull { it.key == key }
+        if (folder != null) OmaDockFolder(runtime, folder) { dockFolderKey = null }
+        else LaunchedEffect(key) { dockFolderKey = null }
+    }
+    if (dockEditing) {
+        OmaDockEditor(
+            runtime,
+            onLaunch = { hit ->
+                dockEditing = false
+                launch(hit)
+            },
+            onSettings = { page ->
+                dockEditing = false
+                state.show(page)
+            },
+            onClose = { dockEditing = false },
+        )
+    }
     HomeMenu(runtime, state)
     PulledPanel(runtime, state)
     ThemesOverlay(runtime, state)

@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Stile del Dock</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Capacità del Dock</string>
+    <string name="oma_recommend">Suggerimenti locali di app</string>
+    <string name="oma_rows">Righe della home</string>
+    <string name="oma_edit_dock">Modifica Dock</string>
+    <string name="oma_search_apps">Cerca app</string>
+    <string name="oma_unavailable_app">App non disponibile</string>
+    <string name="oma_move_earlier">Sposta prima</string>
+    <string name="oma_move_later">Sposta dopo</string>
+    <string name="oma_remove_favorite">Rimuovi dal Dock</string>
+    <string name="oma_dock_full">Il Dock è pieno</string>
+    <string name="oma_page_position">Pagina %1$d di %2$d</string>
+    <string name="oma_app_notification">%1$s, nuova notifica</string>
+    <string name="oma_surface">Colori del Dock</string>
+    <string name="oma_wallpaper_colors">Colori dello sfondo</string>
+    <string name="oma_grid">Griglia della home</string>
+    <string name="oma_icon_shape">Forma icone</string>
+    <string name="oma_icon_original">Originale</string>
+    <string name="oma_icon_circle">Cerchio</string>
+    <string name="oma_icon_rounded">Quadrato arrotondato</string>
+    <string name="oma_icon_squircle">Squircle</string>
+    <string name="oma_icon_rectangle">Rettangolo morbido</string>
+    <string name="oma_labels">Nomi delle app</string>
+</resources>

@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Стиль панели</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Вместимость панели</string>
+    <string name="oma_recommend">Локальные рекомендации приложений</string>
+    <string name="oma_rows">Ряды рабочего стола</string>
+    <string name="oma_edit_dock">Настроить нижнюю панель</string>
+    <string name="oma_search_apps">Поиск приложений</string>
+    <string name="oma_unavailable_app">Приложение недоступно</string>
+    <string name="oma_move_earlier">Переместить раньше</string>
+    <string name="oma_move_later">Переместить позже</string>
+    <string name="oma_remove_favorite">Убрать с панели</string>
+    <string name="oma_dock_full">На панели нет места</string>
+    <string name="oma_page_position">Страница %1$d из %2$d</string>
+    <string name="oma_app_notification">%1$s, новое уведомление</string>
+    <string name="oma_surface">Цвета панели</string>
+    <string name="oma_wallpaper_colors">Цвета обоев</string>
+    <string name="oma_grid">Сетка рабочего стола</string>
+    <string name="oma_icon_shape">Форма иконок</string>
+    <string name="oma_icon_original">Исходная</string>
+    <string name="oma_icon_circle">Круг</string>
+    <string name="oma_icon_rounded">Скруглённый квадрат</string>
+    <string name="oma_icon_squircle">Сквиркл</string>
+    <string name="oma_icon_rectangle">Мягкий прямоугольник</string>
+    <string name="oma_labels">Подписи приложений</string>
+</resources>

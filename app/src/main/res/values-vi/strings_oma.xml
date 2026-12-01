@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Kiểu thanh Dock</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Sức chứa thanh Dock</string>
+    <string name="oma_recommend">Đề xuất ứng dụng trên thiết bị</string>
+    <string name="oma_rows">Số hàng màn hình chính</string>
+    <string name="oma_edit_dock">Sửa thanh Dock</string>
+    <string name="oma_search_apps">Tìm ứng dụng</string>
+    <string name="oma_unavailable_app">Ứng dụng không khả dụng</string>
+    <string name="oma_move_earlier">Chuyển lên trước</string>
+    <string name="oma_move_later">Chuyển ra sau</string>
+    <string name="oma_remove_favorite">Xóa khỏi thanh Dock</string>
+    <string name="oma_dock_full">Thanh Dock đã đầy</string>
+    <string name="oma_page_position">Trang %1$d trên %2$d</string>
+    <string name="oma_app_notification">%1$s, thông báo mới</string>
+    <string name="oma_surface">Màu thanh Dock</string>
+    <string name="oma_wallpaper_colors">Màu hình nền</string>
+    <string name="oma_grid">Lưới màn hình chính</string>
+    <string name="oma_icon_shape">Hình dạng biểu tượng</string>
+    <string name="oma_icon_original">Gốc</string>
+    <string name="oma_icon_circle">Hình tròn</string>
+    <string name="oma_icon_rounded">Vuông bo góc</string>
+    <string name="oma_icon_squircle">Vuông cong</string>
+    <string name="oma_icon_rectangle">Chữ nhật bo góc</string>
+    <string name="oma_labels">Nhãn ứng dụng</string>
+</resources>

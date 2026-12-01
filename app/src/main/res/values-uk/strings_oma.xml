@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Стиль панелі</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Місткість панелі</string>
+    <string name="oma_recommend">Локальні поради щодо застосунків</string>
+    <string name="oma_rows">Рядки головного екрана</string>
+    <string name="oma_edit_dock">Налаштувати панель</string>
+    <string name="oma_search_apps">Пошук застосунків</string>
+    <string name="oma_unavailable_app">Застосунок недоступний</string>
+    <string name="oma_move_earlier">Перемістити раніше</string>
+    <string name="oma_move_later">Перемістити пізніше</string>
+    <string name="oma_remove_favorite">Прибрати з панелі</string>
+    <string name="oma_dock_full">На панелі немає місця</string>
+    <string name="oma_page_position">Сторінка %1$d з %2$d</string>
+    <string name="oma_app_notification">%1$s, нове сповіщення</string>
+    <string name="oma_surface">Кольори панелі</string>
+    <string name="oma_wallpaper_colors">Кольори шпалер</string>
+    <string name="oma_grid">Сітка головного екрана</string>
+    <string name="oma_icon_shape">Форма іконок</string>
+    <string name="oma_icon_original">Початкова</string>
+    <string name="oma_icon_circle">Коло</string>
+    <string name="oma_icon_rounded">Заокруглений квадрат</string>
+    <string name="oma_icon_squircle">Сквіркл</string>
+    <string name="oma_icon_rectangle">М’який прямокутник</string>
+    <string name="oma_labels">Підписи застосунків</string>
+</resources>

@@ -438,7 +438,12 @@ fun HomeScreen(
             },
             // Compose skips a function of its own when its tile didn't change; a lambda's body here would run for every tile.
             render = { item, placed, selected -> HomeTile(item, placed, selected, runtime, state, arrange, turned, linuxState) },
-            room = if (LauncherStyle.recentApps && side == null) stripRoom(runtime, vertical = false) else 0.dp,
+            room = when {
+                side != null -> 0.dp
+                LauncherStyle.style[Style.OMA_HOME] -> omaDockRoom
+                LauncherStyle.recentApps -> stripRoom(runtime, vertical = false)
+                else -> 0.dp
+            },
             turned = turned,
             side = side,
             per = per,

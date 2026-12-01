@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">ドックのスタイル</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">ドックの容量</string>
+    <string name="oma_recommend">端末内のアプリのおすすめ</string>
+    <string name="oma_rows">ホーム画面の行数</string>
+    <string name="oma_edit_dock">ドックを編集</string>
+    <string name="oma_search_apps">アプリを検索</string>
+    <string name="oma_unavailable_app">利用できないアプリ</string>
+    <string name="oma_move_earlier">前へ移動</string>
+    <string name="oma_move_later">後ろへ移動</string>
+    <string name="oma_remove_favorite">ドックから削除</string>
+    <string name="oma_dock_full">ドックに空きがありません</string>
+    <string name="oma_page_position">%2$d ページ中 %1$d ページ</string>
+    <string name="oma_app_notification">%1$s、新しい通知</string>
+    <string name="oma_surface">ドックの配色</string>
+    <string name="oma_wallpaper_colors">壁紙の配色</string>
+    <string name="oma_grid">ホーム画面のグリッド</string>
+    <string name="oma_icon_shape">アイコンの形</string>
+    <string name="oma_icon_original">オリジナル</string>
+    <string name="oma_icon_circle">円</string>
+    <string name="oma_icon_rounded">角丸正方形</string>
+    <string name="oma_icon_squircle">スクワークル</string>
+    <string name="oma_icon_rectangle">丸みのある長方形</string>
+    <string name="oma_labels">アプリ名</string>
+</resources>

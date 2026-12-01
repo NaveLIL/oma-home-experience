@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">سبک نوار</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">ظرفیت نوار</string>
+    <string name="oma_recommend">پیشنهادهای محلی برنامه‌ها</string>
+    <string name="oma_rows">ردیف‌های صفحهٔ اصلی</string>
+    <string name="oma_edit_dock">ویرایش نوار</string>
+    <string name="oma_search_apps">جستجوی برنامه‌ها</string>
+    <string name="oma_unavailable_app">برنامه در دسترس نیست</string>
+    <string name="oma_move_earlier">انتقال به جلو</string>
+    <string name="oma_move_later">انتقال به عقب</string>
+    <string name="oma_remove_favorite">حذف از نوار</string>
+    <string name="oma_dock_full">نوار پر است</string>
+    <string name="oma_page_position">صفحهٔ %1$d از %2$d</string>
+    <string name="oma_app_notification">%1$s، اعلان جدید</string>
+    <string name="oma_surface">رنگ‌های نوار</string>
+    <string name="oma_wallpaper_colors">رنگ‌های تصویر زمینه</string>
+    <string name="oma_grid">شبکهٔ صفحهٔ اصلی</string>
+    <string name="oma_icon_shape">شکل نماد</string>
+    <string name="oma_icon_original">اصلی</string>
+    <string name="oma_icon_circle">دایره</string>
+    <string name="oma_icon_rounded">مربع گرد</string>
+    <string name="oma_icon_squircle">چهارگوش نرم</string>
+    <string name="oma_icon_rectangle">مستطیل نرم</string>
+    <string name="oma_labels">نام برنامه‌ها</string>
+</resources>

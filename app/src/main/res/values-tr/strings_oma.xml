@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Dock stili</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Dock kapasitesi</string>
+    <string name="oma_recommend">Yerel uygulama önerileri</string>
+    <string name="oma_rows">Ana ekran satırları</string>
+    <string name="oma_edit_dock">Dock’u düzenle</string>
+    <string name="oma_search_apps">Uygulama ara</string>
+    <string name="oma_unavailable_app">Uygulama kullanılamıyor</string>
+    <string name="oma_move_earlier">Öne taşı</string>
+    <string name="oma_move_later">Arkaya taşı</string>
+    <string name="oma_remove_favorite">Dock’tan kaldır</string>
+    <string name="oma_dock_full">Dock dolu</string>
+    <string name="oma_page_position">Sayfa %1$d / %2$d</string>
+    <string name="oma_app_notification">%1$s, yeni bildirim</string>
+    <string name="oma_surface">Dock renkleri</string>
+    <string name="oma_wallpaper_colors">Duvar kâğıdı renkleri</string>
+    <string name="oma_grid">Ana ekran ızgarası</string>
+    <string name="oma_icon_shape">Simge şekli</string>
+    <string name="oma_icon_original">Orijinal</string>
+    <string name="oma_icon_circle">Daire</string>
+    <string name="oma_icon_rounded">Yuvarlatılmış kare</string>
+    <string name="oma_icon_squircle">Squircle</string>
+    <string name="oma_icon_rectangle">Yumuşak dikdörtgen</string>
+    <string name="oma_labels">Uygulama adları</string>
+</resources>

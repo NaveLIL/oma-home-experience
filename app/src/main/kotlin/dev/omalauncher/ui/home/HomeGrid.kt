@@ -78,6 +78,7 @@ import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Style
 import dev.omalauncher.ui.frame
 
 @Immutable
@@ -97,7 +98,7 @@ private class Grid(
     private val across = width - pad.left - pad.right + gap
     private val down = height - pad.top - pad.bottom + gap
 
-    val rows = maxOf(if (turned) portraitRows ?: squareRows(down, across, cols) else squareRows(across, down, cols), used)
+    val rows = maxOf(if (turned) portraitRows ?: squareRows(down, across, cols) else portraitRows ?: squareRows(across, down, cols), used)
 
     val cellW = across / (if (turned) rows else cols).toFloat()
     val cellH = down / (if (turned) cols else rows).toFloat()
@@ -318,13 +319,15 @@ internal fun HomeGrid(
             derivedStateOf { slots.flatten().flatMap(itemsOn).maxOfOrNull { item -> layout.cell(item.key)?.let { if (item.resizable) it.bottom else it.y + 1 } ?: 0 } ?: 0 }
         }
         val cols = layout.columns
+        val requestedRows = LauncherStyle.style[Style.HOME_ROWS].takeIf { it > 0 }
+        val portraitRows = if (turned) layout.portraitRows(windowSize) ?: requestedRows else requestedRows
         val grid =
-            remember(width, height, gap, pad, cols, turned, windowSize, used, per) {
-                Grid(width, height, gap, pad, cols, turned, if (turned) layout.portraitRows(windowSize) else null, used, per)
+            remember(width, height, gap, pad, cols, turned, portraitRows, used, per) {
+                Grid(width, height, gap, pad, cols, turned, portraitRows, used, per)
             }
         val wide =
             remember(grid, constraints.maxWidth) {
-                if (per == 1) grid else Grid(constraints.maxWidth, height, gap, pad, cols, turned, if (turned) layout.portraitRows(windowSize) else null, grid.rows)
+                if (per == 1) grid else Grid(constraints.maxWidth, height, gap, pad, cols, turned, portraitRows, grid.rows)
             }
         if (!turned) SideEffect { layout.setPortraitRows(windowSize, grid.rows) }
         SideEffect {

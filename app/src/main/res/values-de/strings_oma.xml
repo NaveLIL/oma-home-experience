@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Dock-Design</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Dock-Plätze</string>
+    <string name="oma_recommend">lokale App-Vorschläge</string>
+    <string name="oma_rows">Startbildschirmzeilen</string>
+    <string name="oma_edit_dock">Dock bearbeiten</string>
+    <string name="oma_search_apps">Apps suchen</string>
+    <string name="oma_unavailable_app">App nicht verfügbar</string>
+    <string name="oma_move_earlier">weiter nach vorn</string>
+    <string name="oma_move_later">weiter nach hinten</string>
+    <string name="oma_remove_favorite">aus Dock entfernen</string>
+    <string name="oma_dock_full">das Dock ist voll</string>
+    <string name="oma_page_position">Seite %1$d von %2$d</string>
+    <string name="oma_app_notification">%1$s, neue Benachrichtigung</string>
+    <string name="oma_surface">Dock-Farben</string>
+    <string name="oma_wallpaper_colors">Hintergrundfarben</string>
+    <string name="oma_grid">Startbildschirmraster</string>
+    <string name="oma_icon_shape">Symbolform</string>
+    <string name="oma_icon_original">Original</string>
+    <string name="oma_icon_circle">Kreis</string>
+    <string name="oma_icon_rounded">abgerundetes Quadrat</string>
+    <string name="oma_icon_squircle">Squircle</string>
+    <string name="oma_icon_rectangle">weiches Rechteck</string>
+    <string name="oma_labels">App-Namen</string>
+</resources>

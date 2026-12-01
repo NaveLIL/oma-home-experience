@@ -128,6 +128,9 @@ import dev.omalauncher.ui.home.IconBadge
 import dev.omalauncher.ui.home.TileLabel
 import dev.omalauncher.ui.home.familiarApps
 import dev.omalauncher.ui.home.icons
+import dev.omalauncher.ui.home.OmaPreset
+import dev.omalauncher.ui.home.OmaIconShape
+import dev.omalauncher.ui.home.OmaSurface
 import dev.omalauncher.ui.home.initials
 import dev.omalauncher.ui.home.showsLabel
 import dev.omalauncher.ui.home.tileFrame
@@ -148,8 +151,10 @@ fun StyleScreen(
     val scope = rememberCoroutineScope()
     RescanThemes(store)
     var installOpen by remember { mutableStateOf(false) }
+    var omaGridOpen by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<OmarchyTheme?>(null) }
     val linux by runtime.bootstrap.state.collectAsState()
+    if (omaGridOpen) OmaGridSettings(runtime.style) { omaGridOpen = false }
     OverlayPanel(stringResource(R.string.style_title), onDismiss) {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             ThemeSection(
@@ -171,7 +176,36 @@ fun StyleScreen(
             if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onAgent, STRIP_TEXTS)
             Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
             Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
-            CountOption(R.string.style_columns, Style.COLUMNS, style)
+            if (style.style[Style.OMA_HOME]) {
+                BracketAction(stringResource(R.string.oma_grid), Palette.accent) { omaGridOpen = true }
+            } else {
+                CountOption(R.string.style_columns, Style.COLUMNS, style)
+            }
+            Flag(R.string.oma_home, R.string.style_on, R.string.style_off, style, Style.OMA_HOME)
+            if (style.style[Style.OMA_HOME]) {
+                StyleOption(R.string.oma_preset, OmaPreset.entries.map { stringResource(it.title) }, style.style[Style.OMA_PRESET]) { preset ->
+                    style.update { it.with(Style.OMA_PRESET, preset) }
+                }
+                StyleOption(R.string.oma_surface, OmaSurface.entries.map { stringResource(it.title) }, style.style[Style.OMA_SURFACE]) { surface ->
+                    style.update { it.with(Style.OMA_SURFACE, surface) }
+                }
+                StyleOption(R.string.oma_icon_shape, OmaIconShape.entries.map { stringResource(it.title) }, style.style[Style.OMA_ICON_SHAPE]) { shape ->
+                    style.update { it.with(Style.OMA_ICON_SHAPE, shape) }
+                }
+                Flag(R.string.oma_labels, R.string.style_shown, R.string.style_hidden, style, Style.OMA_LABELS)
+                CountOption(R.string.oma_dock_capacity, Style.OMA_CAPACITY, style)
+                Flag(R.string.oma_recommend, R.string.style_on, R.string.style_off, style, Style.OMA_RECOMMEND)
+                BracketAction(stringResource(R.string.style_reset), Palette.muted) {
+                    style.update {
+                        it.with(Style.OMA_PRESET, Style.OMA_PRESET.default)
+                            .with(Style.OMA_SURFACE, Style.OMA_SURFACE.default)
+                            .with(Style.OMA_ICON_SHAPE, Style.OMA_ICON_SHAPE.default)
+                            .with(Style.OMA_LABELS, Style.OMA_LABELS.default)
+                            .with(Style.OMA_CAPACITY, Style.OMA_CAPACITY.default)
+                            .with(Style.OMA_RECOMMEND, Style.OMA_RECOMMEND.default)
+                    }
+                }
+            }
             Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE)
             Flag(R.string.style_cover_screen, R.string.style_cover_upright, R.string.style_cover_turned, style, Style.COVER_SCREEN)
             Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT)

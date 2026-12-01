@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Estilo do Dock</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Capacidade do Dock</string>
+    <string name="oma_recommend">Sugestões locais de apps</string>
+    <string name="oma_rows">Linhas da tela inicial</string>
+    <string name="oma_edit_dock">Editar Dock</string>
+    <string name="oma_search_apps">Buscar apps</string>
+    <string name="oma_unavailable_app">App indisponível</string>
+    <string name="oma_move_earlier">Mover para antes</string>
+    <string name="oma_move_later">Mover para depois</string>
+    <string name="oma_remove_favorite">Remover do Dock</string>
+    <string name="oma_dock_full">O Dock está cheio</string>
+    <string name="oma_page_position">Página %1$d de %2$d</string>
+    <string name="oma_app_notification">%1$s, nova notificação</string>
+    <string name="oma_surface">Cores do Dock</string>
+    <string name="oma_wallpaper_colors">Cores do papel de parede</string>
+    <string name="oma_grid">Grade da tela inicial</string>
+    <string name="oma_icon_shape">Forma dos ícones</string>
+    <string name="oma_icon_original">Original</string>
+    <string name="oma_icon_circle">Círculo</string>
+    <string name="oma_icon_rounded">Quadrado arredondado</string>
+    <string name="oma_icon_squircle">Superelipse</string>
+    <string name="oma_icon_rectangle">Retângulo suave</string>
+    <string name="oma_labels">Nomes dos apps</string>
+</resources>

@@ -139,6 +139,15 @@ class Style(
         val BACKGROUND = Setting.Name("background", "A file name from the theme's backgrounds/ or ~/.config/omarchy/backgrounds/<theme>/. Unset: the theme's first.")
 
         val APP_TILES = Setting.Flag("home.app-tiles", true, "Apps on home in a tile like a widget; false draws bare icons on the wallpaper.")
+        val OMA_HOME = Setting.Flag("home.oma-experience", false, "Use the OMA Home Experience dock and page indicator on the bottom-bar layout.")
+        val OMA_PRESET = Setting.Count("home.oma-preset", 0, 0..4, "OMA preset: 0 Signature, 1 Minimal, 2 Compact, 3 Crystal, 4 Midnight.")
+        val OMA_ICON_SHAPE = Setting.Count("home.oma-icon-shape", 2, 0..4, "OMA icon plate: 0 original, 1 circle, 2 rounded square, 3 squircle, 4 soft rectangle.")
+        val OMA_LABELS = Setting.Flag("home.oma-labels", true, "Show app and folder labels on OMA home pages when there is room.")
+        val OMA_SURFACE = Setting.Count("home.oma-surface", 0, 0..4, "OMA surface: 0 launcher theme, 1 light, 2 dark, 3 AMOLED, 4 wallpaper.")
+        val OMA_FAVORITES = Setting.Name("home.oma-favorites", "Ordered OMA dock app keys, encoded by the launcher.")
+        val OMA_RECOMMEND = Setting.Flag("home.oma-recommend", false, "Fill free OMA dock positions from local app history.")
+        val OMA_CAPACITY = Setting.Count("home.oma-dock-capacity", 5, 3..7, "Maximum number of OMA dock apps.")
+        val HOME_ROWS = Setting.Count("home.rows", 0, 0..8, "Preferred home rows: 0 for automatic. Occupied rows are kept when they exceed this value.")
         val RECENT_APPS = Setting.Flag("home.recent-apps", true, "The strip of recently used apps above the prompt bar; what it shows is strip.owl in the widgets folder.")
         val EMPTY_PAGE_LEFT = Setting.Flag("home.empty-page-left", true, "The empty page left of home's leftmost, inviting a new face; false ends home at its own first page.")
         val EMPTY_PAGE_RIGHT =
@@ -267,7 +276,7 @@ object StyleFile {
 
     val ALL: List<Setting<*>> =
         with(Style) {
-            listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
+            listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, OMA_HOME, OMA_PRESET, OMA_ICON_SHAPE, OMA_LABELS, OMA_SURFACE, OMA_FAVORITES, OMA_RECOMMEND, OMA_CAPACITY, HOME_ROWS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
                 listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
                 listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN)
         }

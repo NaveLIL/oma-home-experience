@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">نمط الشريط</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">سعة الشريط</string>
+    <string name="oma_recommend">اقتراحات التطبيقات المحلية</string>
+    <string name="oma_rows">صفوف الشاشة الرئيسية</string>
+    <string name="oma_edit_dock">تعديل الشريط</string>
+    <string name="oma_search_apps">البحث عن التطبيقات</string>
+    <string name="oma_unavailable_app">التطبيق غير متاح</string>
+    <string name="oma_move_earlier">نقل للأمام</string>
+    <string name="oma_move_later">نقل للخلف</string>
+    <string name="oma_remove_favorite">إزالة من الشريط</string>
+    <string name="oma_dock_full">الشريط ممتلئ</string>
+    <string name="oma_page_position">الصفحة %1$d من %2$d</string>
+    <string name="oma_app_notification">%1$s، إشعار جديد</string>
+    <string name="oma_surface">ألوان الشريط</string>
+    <string name="oma_wallpaper_colors">ألوان الخلفية</string>
+    <string name="oma_grid">شبكة الشاشة الرئيسية</string>
+    <string name="oma_icon_shape">شكل الأيقونة</string>
+    <string name="oma_icon_original">أصلي</string>
+    <string name="oma_icon_circle">دائرة</string>
+    <string name="oma_icon_rounded">مربع مستدير</string>
+    <string name="oma_icon_squircle">مربع ناعم</string>
+    <string name="oma_icon_rectangle">مستطيل ناعم</string>
+    <string name="oma_labels">تسميات التطبيقات</string>
+</resources>

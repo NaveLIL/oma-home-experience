@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
+import dev.omalauncher.theme.Style
 import dev.omalauncher.apps.spokenLabel
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.ui.LauncherStyle
@@ -75,6 +76,7 @@ fun ShortcutTile(
             val bmp = icon
             Box(Modifier.notificationDot(dot)) {
                 when {
+                    LauncherStyle.style[Style.OMA_HOME] -> OmaAppGlyph(label, spoken, bmp, mono, Palette.surface, iconSize)
                     bare && (mono || bmp == null) ->
                         IconBadge(iconSize) {
                             if (bmp != null) {
@@ -110,7 +112,8 @@ internal fun Modifier.notificationDot(show: Boolean): Modifier {
     }
 }
 
-internal fun BoxWithConstraintsScope.showsLabel() = maxHeight > 64.dp
+internal fun BoxWithConstraintsScope.showsLabel() =
+    maxHeight > 64.dp && (!LauncherStyle.style[Style.OMA_HOME] || LauncherStyle.style[Style.OMA_LABELS])
 
 internal fun BoxWithConstraintsScope.tileIconSize(
     label: Boolean,
@@ -149,7 +152,7 @@ internal fun IconBadge(
     content: @Composable BoxScope.() -> Unit,
 ) = Box(Modifier.size(size).clip(LauncherStyle.shape(size / 2)).background(fill), contentAlignment = Alignment.Center, content = content)
 
-private val NON_ALNUM = Regex("[^A-Za-z0-9]+")
+private val NON_ALNUM = Regex("[^\\p{L}\\p{N}]+")
 
 internal fun initials(name: String): String {
     val words = name.split(NON_ALNUM).filter { it.isNotEmpty() }

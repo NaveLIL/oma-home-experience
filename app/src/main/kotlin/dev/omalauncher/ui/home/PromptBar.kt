@@ -87,6 +87,7 @@ import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.Style
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.Symbol
@@ -232,7 +233,12 @@ internal fun PromptBar(
         modifier
             .fillMaxWidth()
             // Compose's focus search passes over home's tiles from the bar: the pages span the whole screen, under the bar too.
-            .focusProperties { if (!panelShown && !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())) up = state.homeEntry }
+            .focusProperties {
+                if (!panelShown) {
+                    if (LauncherStyle.style[Style.OMA_HOME] && !state.faceShowing) up = state.stripEntry
+                    else if (!(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())) up = state.homeEntry
+                }
+            }
             .pointerInput(Unit) {
                 detectTapGestures {
                     focus.requestFocus()

@@ -22,7 +22,9 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 25
+          java-version: |
+            17
+            25
 
       - uses: gradle/actions/setup-gradle@v6
 
@@ -44,6 +46,24 @@ jobs:
       - name: Build libghostty-vt
         run: scripts/fetch-ghostty-vt.sh
 
+      - name: Fetch proot
+        run: |
+          if ! command -v bsdtar >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -yq libarchive-tools
+          fi
+          scripts/fetch-proot.sh
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleFossDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: OMA-Home-FossDebug
+          path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
+
       - name: Test
         run: ./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
 
@@ -51,10 +71,8 @@ jobs:
       - name: Test the C with sanitizers
         run: scripts/sanitize-c.sh
 
-      # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
-      # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
-      - name: Build and lint
-        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
+      - name: Lint
+        run: ./gradlew :app:lintFossDebug :app:lintPlayDebug
 
       # The log shows only which test failed; its report has the message and the stack trace.
       - name: Upload test reports

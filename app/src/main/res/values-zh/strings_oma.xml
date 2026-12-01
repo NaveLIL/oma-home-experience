@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">程序坞样式</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">程序坞容量</string>
+    <string name="oma_recommend">本地应用建议</string>
+    <string name="oma_rows">主屏幕行数</string>
+    <string name="oma_edit_dock">编辑程序坞</string>
+    <string name="oma_search_apps">搜索应用</string>
+    <string name="oma_unavailable_app">应用不可用</string>
+    <string name="oma_move_earlier">向前移动</string>
+    <string name="oma_move_later">向后移动</string>
+    <string name="oma_remove_favorite">从程序坞移除</string>
+    <string name="oma_dock_full">程序坞已满</string>
+    <string name="oma_page_position">第 %1$d 页，共 %2$d 页</string>
+    <string name="oma_app_notification">%1$s，有新通知</string>
+    <string name="oma_surface">程序坞颜色</string>
+    <string name="oma_wallpaper_colors">壁纸颜色</string>
+    <string name="oma_grid">主屏幕网格</string>
+    <string name="oma_icon_shape">图标形状</string>
+    <string name="oma_icon_original">原始</string>
+    <string name="oma_icon_circle">圆形</string>
+    <string name="oma_icon_rounded">圆角正方形</string>
+    <string name="oma_icon_squircle">超椭圆</string>
+    <string name="oma_icon_rectangle">圆角矩形</string>
+    <string name="oma_labels">应用标签</string>
+</resources>

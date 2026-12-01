@@ -135,6 +135,29 @@ class StyleTest {
         }
     }
 
+    @Test fun omaHomeIsOptInForExistingLayouts() {
+        val legacy = Toml.parse("version = 1\n[home]\ncolumns = 5\nhome-page = 0\nrecent-apps = false\n")
+        val decoded = StyleFile.decode(legacy)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertFalse(decoded.style[Style.OMA_HOME])
+        assertFalse(decoded.style[Style.OMA_RECOMMEND])
+        assertEquals(0, decoded.style[Style.HOME_ROWS])
+        assertEquals(legacy, Toml.parse(Toml.write(StyleFile.encode(legacy, decoded.style))))
+    }
+
+    @Test fun omaPreferencesRoundTripAndRejectInvalidValues() {
+        val style = Style().with(Style.OMA_HOME, true).with(Style.OMA_PRESET, 4).with(Style.OMA_SURFACE, 2)
+            .with(Style.OMA_CAPACITY, 7).with(Style.OMA_RECOMMEND, true).with(Style.HOME_ROWS, 8)
+            .with(Style.OMA_FAVORITES, "a%3Aorg.example%2F.Main")
+        val loaded = StyleFile.decode(Toml.parse(Toml.write(StyleFile.encode(emptyMap(), style))))
+        assertEquals(emptyList<String>(), loaded.problems)
+        assertEquals(style, loaded.style)
+        val rejected = StyleFile.decode(mapOf("home.oma-dock-capacity" to 8.0, "home.rows" to -1.0), style)
+        assertEquals(2, rejected.problems.size)
+        assertEquals(7, rejected.style[Style.OMA_CAPACITY])
+        assertEquals(8, rejected.style[Style.HOME_ROWS])
+    }
+
     @Test fun widgetsOpacityAndFrost() {
         // A file from before them: the glass as it always was, no frost.
         assertEquals(Style.GLASS, StyleFile.decode(Toml.parse("[widgets]\ngaps-in = 3\n")).style[Style.TILE_OPACITY], 0.0)

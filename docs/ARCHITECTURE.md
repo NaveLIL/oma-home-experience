@@ -83,6 +83,20 @@ a module folder; the OWL language is under
 - `theme/`: Omarchy themes, applied to the launcher and the guest
 - `upgrade/`: how installs follow app updates (see below)
 
+## OMA Home Experience
+
+Style → Home screen enables OMA Home Experience for grid pages with a bottom bar. The launcher
+retains full-screen OWL faces and the side rail layout for windows that use it. OMA uses the
+existing pager, HomeStore, drag state, app catalog and icon pipeline. The Dock stores ordered app
+and folder references in `style.toml`. Recommendations read only the existing local usage history.
+The Dock editor also switches to local app and launcher-settings search.
+
+The grid dialog previews the requested dimensions before saving both preferences together. The
+current placement algorithm still owns reflow. An occupied row takes precedence over the preferred
+row count. Dock and home icon colors share tokens, and wallpaper color changes are observed only
+when the wallpaper surface is selected. The OMA Glance example uses OWL sources for calendar,
+battery and media, and saves notes through ordinary widget state.
+
 ## Rendering
 
 A client's commit copies only the damaged rectangles of its shm buffer into

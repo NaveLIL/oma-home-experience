@@ -1,0 +1,31 @@
+<resources>
+    <string name="oma_home">OMA Home Experience</string>
+    <string name="oma_preset">Gaya Dock</string>
+    <string name="oma_signature">OMA Signature</string>
+    <string name="oma_minimal">OMA Minimal</string>
+    <string name="oma_compact">OMA Compact</string>
+    <string name="oma_crystal">OMA Crystal</string>
+    <string name="oma_midnight">OMA Midnight</string>
+    <string name="oma_dock_capacity">Kapasitas Dock</string>
+    <string name="oma_recommend">Saran aplikasi lokal</string>
+    <string name="oma_rows">Baris layar utama</string>
+    <string name="oma_edit_dock">Edit Dock</string>
+    <string name="oma_search_apps">Cari aplikasi</string>
+    <string name="oma_unavailable_app">Aplikasi tidak tersedia</string>
+    <string name="oma_move_earlier">Pindah ke depan</string>
+    <string name="oma_move_later">Pindah ke belakang</string>
+    <string name="oma_remove_favorite">Hapus dari Dock</string>
+    <string name="oma_dock_full">Dock penuh</string>
+    <string name="oma_page_position">Halaman %1$d dari %2$d</string>
+    <string name="oma_app_notification">%1$s, notifikasi baru</string>
+    <string name="oma_surface">Warna Dock</string>
+    <string name="oma_wallpaper_colors">Warna wallpaper</string>
+    <string name="oma_grid">Kisi layar utama</string>
+    <string name="oma_icon_shape">Bentuk ikon</string>
+    <string name="oma_icon_original">Asli</string>
+    <string name="oma_icon_circle">Lingkaran</string>
+    <string name="oma_icon_rounded">Persegi membulat</string>
+    <string name="oma_icon_squircle">Squircle</string>
+    <string name="oma_icon_rectangle">Persegi panjang lembut</string>
+    <string name="oma_labels">Label aplikasi</string>
+</resources>
